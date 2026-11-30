@@ -4,9 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Portfolio of Philip, CSE student at MIT World Peace University, Pune, building fintech tools and computer vision projects.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
   <title>Philip | Portfolio</title>
   <link rel="stylesheet" href="style.css?v=20">
-  <link rel="stylesheet" href="desk.css?v=3">
+  <link rel="stylesheet" href="desk.css?v=4">
+  <link rel="stylesheet" href="os.css?v=15">
+  <link rel="stylesheet" href="github.css?v=3">
   <script>
     (function () {
       var d = document.documentElement;
@@ -30,6 +34,7 @@
           <li data-build="chip"><a href="#projects">Projects</a></li>
           <li data-build="chip"><a href="#lab">Lab</a></li>
           <li data-build="chip"><a href="#terminal">Terminal</a></li>
+          <li data-build="chip"><a href="#github">GitHub</a></li>
           <li data-build="chip"><a href="#contact">Contact</a></li>
         </ul>
         <div class="themes" role="group" aria-label="Colour theme" data-build="chip">
@@ -86,6 +91,11 @@
         <figure class="polaroid" data-drag data-build="box" style="--x:47%;--y:286px;--r:4deg">
           <img class="polaroid__photo" src="asset/me.webp" width="520" height="520" alt="Photo of Philip">
           <figcaption class="polaroid__cap" data-build="text">that's me, between backtests</figcaption>
+        </figure>
+
+        <figure class="polaroid polaroid--wide" data-drag data-build="box" style="--x:53%;--y:430px;--r:3deg">
+          <img class="polaroid__photo" src="asset/ward-2.webp" width="900" height="450" loading="lazy" alt="Philip and a colleague in masks and caps near the HDU">
+          <figcaption class="polaroid__cap" data-build="text">back on the ward</figcaption>
         </figure>
 
         <article class="note note--green" data-drag data-build="box" style="--x:calc(100% - 300px);--y:320px;--r:3deg">
@@ -347,9 +357,25 @@ $ looking_for
       </div>
     </section>
 
+    <section class="section" id="github" aria-labelledby="github-title">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title" id="github-title" data-build="text"><span class="section__num">06</span> // GitHub</h2>
+          <p class="section__hint" data-build="text">latest commits, pulled live from <a href="https://github.com/Phil27-gotchu" target="_blank" rel="noopener noreferrer">@Phil27-gotchu ↗</a></p>
+        </div>
+        <div class="ghg" id="gh-graph" data-user="Phil27-gotchu" aria-busy="true">
+          <p class="ghg__total" id="gh-total" aria-live="polite">contributions in the last year</p>
+          <div class="ghg__scroll" id="gh-scroll" tabindex="0" role="img" aria-label="Contribution graph for the last year"></div>
+          <div class="ghg__legend" aria-hidden="true">less <i class="ghg__cell" data-l="0"></i><i class="ghg__cell" data-l="1"></i><i class="ghg__cell" data-l="2"></i><i class="ghg__cell" data-l="3"></i><i class="ghg__cell" data-l="4"></i> more</div>
+        </div>
+        <ul class="gh" id="gh-commits" data-user="Phil27-gotchu" aria-live="polite" aria-busy="true"></ul>
+        <p class="gh__foot">public repos only · cached for 15 min · <a href="https://github.com/Phil27-gotchu?tab=repositories" target="_blank" rel="noopener noreferrer">all repositories ↗</a></p>
+      </div>
+    </section>
+
     <section class="section" id="contact" aria-labelledby="contact-title">
       <div class="container">
-        <h2 class="section__title" id="contact-title" data-build="text"><span class="section__num">06</span> // Contact</h2>
+        <h2 class="section__title" id="contact-title" data-build="text"><span class="section__num">07</span> // Contact</h2>
         <p class="contact__intro" data-build="text">open to internships and research collaborations. email is the fastest way to reach me.</p>
         <ul class="contact__list">
           <!-- Rows whose link has an empty href are hidden automatically. -->
@@ -377,7 +403,10 @@ $ looking_for
     <button type="button" class="swarm-hud__skip" id="swarm-skip">skip <kbd>esc</kbd></button>
   </div>
 
-  <script src="script.js?v=17" defer></script>
+  <script src="script.js?v=18" defer></script>
   <script src="desk.js?v=3" defer></script>
+  <script src="os.js?v=11" defer></script>
+  <script src="github.js?v=3" defer></script>
+  <script src="wall.js?v=10" defer></script>
 </body>
 </html>

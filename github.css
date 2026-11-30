@@ -1,0 +1,239 @@
+/* GitHub recent-commits section. Uses the theme variables from style.css. */
+
+.gh {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+}
+
+.gh__row {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  padding: 0.7rem 1.1rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.78rem;
+  transition: background-color 0.15s;
+}
+
+.gh__row:last-child { border-bottom: 0; }
+
+.gh__row:not(.gh__row--skeleton):hover {
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+.gh__sha {
+  color: var(--a3);
+  font-size: 0.72rem;
+}
+
+.gh__msg {
+  overflow: hidden;
+  color: var(--ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gh__meta {
+  color: var(--muted);
+  font-size: 0.68rem;
+  white-space: nowrap;
+}
+
+.gh__repo { color: var(--a2); }
+
+.gh__note {
+  padding: 0.9rem 1.1rem;
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.gh__note--warn { color: var(--a2); border-top: 1px solid var(--line); }
+.gh__row + .gh__note { border-top: 1px solid var(--line); }
+
+.gh__bar {
+  display: block;
+  height: 0.7rem;
+  border-radius: 2px;
+  background: var(--chip);
+  animation: gh-pulse 1.4s ease-in-out infinite;
+}
+
+.gh__bar--sha { width: 4.2rem; }
+.gh__bar--msg { width: min(100%, 26rem); }
+.gh__bar--meta { width: 5.5rem; }
+
+@keyframes gh-pulse {
+  50% { opacity: 0.45; }
+}
+
+.gh__foot {
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 0.74rem;
+}
+
+.gh__foot a { color: var(--a3); }
+
+@media (max-width: 700px) {
+  .gh__row { grid-template-columns: 1fr; gap: 0.1rem; padding: 0.7rem 0.9rem; }
+  .gh__msg { white-space: normal; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gh__bar { animation: none; }
+}
+
+/* ---------- contribution graph ---------- */
+
+.ghg {
+  --cell: 11px;
+  --gap: 3px;
+  --gh-base: var(--accent);
+  position: relative;
+  margin-bottom: 1.25rem;
+  padding: 1rem 1.1rem 0.9rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+}
+
+/* green on the dark themes, the theme accent everywhere else */
+[data-theme="fedora"] .ghg,
+[data-theme="night"] .ghg,
+[data-theme="grape"] .ghg {
+  --gh-base: #3fb950;
+}
+
+.ghg__total {
+  margin-bottom: 0.8rem;
+  color: var(--ink);
+  font-size: 0.78rem;
+}
+
+.ghg__scroll {
+  overflow-x: auto;
+  padding-bottom: 0.4rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+.ghg__wrap {
+  display: grid;
+  grid-template-columns: 2rem calc(var(--weeks) * var(--cell) + (var(--weeks) - 1) * var(--gap));
+  grid-template-rows: auto auto;
+  column-gap: 0.4rem;
+  row-gap: 0.35rem;
+  width: max-content;
+}
+
+.ghg__months {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: repeat(var(--weeks), var(--cell));
+  column-gap: var(--gap);
+  color: var(--muted);
+  font-size: 0.62rem;
+  line-height: 1;
+}
+
+.ghg__month { white-space: nowrap; }
+
+.ghg__days {
+  grid-column: 1;
+  grid-row: 2;
+  display: grid;
+  grid-template-rows: repeat(7, var(--cell));
+  row-gap: var(--gap);
+  color: var(--muted);
+  font-size: 0.6rem;
+  line-height: var(--cell);
+}
+
+.ghg__grid {
+  grid-column: 2;
+  grid-row: 2;
+  display: grid;
+  grid-template-rows: repeat(7, var(--cell));
+  grid-auto-flow: column;
+  grid-auto-columns: var(--cell);
+  gap: var(--gap);
+}
+
+.ghg__cell {
+  display: block;
+  width: var(--cell);
+  height: var(--cell);
+  border-radius: 2px;
+  background: var(--chip);
+}
+
+.ghg__cell--pad { background: transparent; }
+
+.ghg__cell[data-l="1"] { background: color-mix(in srgb, var(--gh-base) 32%, var(--chip)); }
+.ghg__cell[data-l="2"] { background: color-mix(in srgb, var(--gh-base) 58%, var(--chip)); }
+.ghg__cell[data-l="3"] { background: color-mix(in srgb, var(--gh-base) 82%, var(--chip)); }
+.ghg__cell[data-l="4"] { background: var(--gh-base); }
+
+.ghg__grid .ghg__cell[data-date]:hover {
+  outline: 1px solid var(--ink);
+  outline-offset: 1px;
+}
+
+.ghg__legend {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.25rem;
+  margin-top: 0.4rem;
+  color: var(--muted);
+  font-size: 0.62rem;
+}
+
+.ghg__legend .ghg__cell { width: 10px; height: 10px; }
+
+.ghg__tip {
+  position: absolute;
+  z-index: 5;
+  padding: 0.25rem 0.55rem;
+  background: var(--term-bg);
+  color: var(--term-ink);
+  border-radius: 4px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  font-size: 0.68rem;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.ghg__tip[hidden] { display: none; }
+
+.ghg__skeleton {
+  width: 100%;
+  min-width: 640px;
+  height: calc(7 * 11px + 6 * 3px + 1.2rem);
+  border-radius: 3px;
+  background: var(--chip);
+  animation: gh-pulse 1.4s ease-in-out infinite;
+}
+
+.ghg__fail {
+  color: var(--a2);
+  font-size: 0.76rem;
+}
+
+.ghg__fail a { color: var(--a3); }
+
+@media (max-width: 700px) {
+  .ghg { padding: 0.9rem 0.8rem 0.8rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ghg__skeleton { animation: none; }
+}
+
+.ghg--failed .ghg__total,
+.ghg--failed .ghg__legend { display: none; }

@@ -1051,7 +1051,7 @@
 
     const PROMPT = "visitor@fedora:~$";
     const KERNEL = "7.2.15-200.fc44.x86_64";
-    const SECTIONS = ["about", "skills", "projects", "lab", "terminal", "contact"];
+    const SECTIONS = ["about", "skills", "projects", "lab", "terminal", "github", "contact"];
     const history = [];
     let historyIndex = 0;
 

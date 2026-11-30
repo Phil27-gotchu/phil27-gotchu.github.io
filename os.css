@@ -1,0 +1,377 @@
+/* Desktop-OS skin: wallpaper hero, menu-bar header, floating dock. Loaded after desk.css. */
+
+/* ---------- menu bar (restyles the sticky header) ---------- */
+
+/* Dark frosted glass with light text in every theme; the opacity is high enough that the page
+   behind it (cream, white or dark) never turns the bar muddy grey. */
+.site-header {
+  background: linear-gradient(180deg, rgba(18, 28, 46, 0.9), rgba(10, 18, 32, 0.9));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25), 0 8px 24px -12px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  color: #e7eef8;
+}
+
+.site-header .nav__menu a:hover,
+.site-header .nav__brand:hover { color: #8fd0f2; }
+
+.site-header .nav__toggle { border-color: rgba(255, 255, 255, 0.25); }
+
+.site-header .nav__brand,
+.site-header .nav__menu a,
+.site-header .nav__toggle {
+  color: #e7eef8;
+}
+
+.osbar {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  color: #e7eef8;
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.osbar__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  opacity: 0.92;
+}
+
+.osbar__clock {
+  font-variant-numeric: tabular-nums;
+}
+
+.osbar__batt {
+  display: inline-block;
+  position: relative;
+  width: 20px;
+  height: 10px;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+}
+
+.osbar__batt::after {
+  content: "";
+  position: absolute;
+  right: -4px;
+  top: 2px;
+  width: 2px;
+  height: 4px;
+  border-radius: 0 1px 1px 0;
+  background: currentColor;
+}
+
+.osbar__batt i {
+  display: block;
+  height: 100%;
+  width: var(--lvl, 100%);
+  background: currentColor;
+  border-radius: 1px;
+}
+
+@media (max-width: 900px) {
+  .osbar { display: none; }
+}
+
+/* ---------- wallpaper ---------- */
+
+.hero--desk {
+  position: relative;
+  isolation: isolate;
+  margin: 0.75rem 0.75rem 0;
+  padding: 1.5rem 0 5.5rem;
+  border-radius: 18px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 46%, rgba(10, 22, 40, 0.0) 0 14%, rgba(5, 12, 24, 0.55) 15% 30%, transparent 46%),
+    radial-gradient(ellipse at 50% 50%, #0b1626 0%, #0a1a2e 40%, #071120 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07), 0 20px 60px -30px rgba(0, 0, 0, 0.6);
+}
+
+/* the cyclone: layered conic swirls, softened and slowly turning */
+.hero--desk::before,
+.hero--desk::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 48%;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero--desk::before {
+  width: min(120vw, 1300px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background:
+    repeating-conic-gradient(from 0deg at 50% 50%,
+      rgba(214, 226, 240, 0.0) 0deg, rgba(214, 226, 240, 0.34) 12deg,
+      rgba(150, 180, 210, 0.10) 24deg, rgba(214, 226, 240, 0.0) 38deg);
+  -webkit-mask-image: radial-gradient(circle, transparent 0 7%, #000 20% 52%, transparent 70%);
+  mask-image: radial-gradient(circle, transparent 0 7%, #000 20% 52%, transparent 70%);
+  filter: blur(14px);
+  opacity: 0.8;
+  animation: os-swirl 160s linear infinite;
+}
+
+.hero--desk::after {
+  width: min(70vw, 760px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background:
+    conic-gradient(from 90deg, rgba(255, 244, 236, 0.5), rgba(120, 150, 185, 0.05) 22%,
+      rgba(255, 236, 224, 0.42) 38%, rgba(90, 120, 160, 0.04) 60%, rgba(255, 244, 236, 0.5));
+  -webkit-mask-image: radial-gradient(circle, #000 0 18%, transparent 62%);
+  mask-image: radial-gradient(circle, #000 0 18%, transparent 62%);
+  filter: blur(26px);
+  opacity: 0.5;
+  animation: os-swirl 90s linear infinite reverse;
+}
+
+@keyframes os-swirl {
+  to { rotate: 360deg; }
+}
+
+/* solar panel peeking in from the top-right, like the ISS shot */
+.desk::before {
+  content: "";
+  position: absolute;
+  right: -3.5rem;
+  top: -2.5rem;
+  width: 190px;
+  height: 330px;
+  z-index: 0;
+  border-radius: 6px;
+  transform: rotate(12deg);
+  background:
+    linear-gradient(90deg, transparent calc(50% - 1px), rgba(255, 190, 120, 0.25) 50%, transparent calc(50% + 1px)),
+    repeating-linear-gradient(0deg, transparent 0 21px, rgba(255, 190, 120, 0.22) 21px 22px),
+    linear-gradient(160deg, #6a2f1b, #2a1410 70%);
+  border: 3px solid #d4772f;
+  box-shadow: 0 0 40px rgba(212, 119, 47, 0.18);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.hero--desk .desk__title .hero__meta { color: #8fd0f2; }
+.hero--desk .desk__title .hero__meta-dim,
+.hero--desk .desk__hint,
+.hero--desk .hero__tagline { color: rgba(231, 238, 248, 0.72); }
+.hero--desk .desk__add { color: #e7eef8; }
+
+@media (max-width: 900px) {
+  .hero--desk { margin: 0; border-radius: 0; }
+  .desk::before { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero--desk::before, .hero--desk::after { animation: none; }
+}
+
+/* ---------- dock ---------- */
+
+.dock {
+  position: fixed;
+  left: 50%;
+  bottom: 0.7rem;
+  z-index: 960;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  padding: 0.4rem 0.6rem;
+  translate: -50% 0;
+  border-radius: 20px;
+  background: rgba(20, 28, 42, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(22px) saturate(1.5);
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+}
+
+.dock__sep {
+  align-self: stretch;
+  width: 1px;
+  margin: 0.25rem 0.1rem;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.dock__item {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  color: #fff;
+  text-decoration: none;
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.4));
+  transition: transform 0.18s cubic-bezier(0.3, 1.4, 0.5, 1), margin 0.18s;
+}
+
+.dock__item svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* macOS-style magnification: hovered item grows, its neighbours grow a little */
+.dock__item:hover { transform: scale(1.55); margin: 0 0.5rem; }
+.dock__item:has(+ .dock__item:hover),
+.dock__item:hover + .dock__item { transform: scale(1.25); margin: 0 0.2rem; }
+
+.dock__item::after {
+  content: attr(data-label);
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  translate: -50% 0;
+  padding: 0.15rem 0.55rem;
+  border-radius: 7px;
+  background: rgba(20, 28, 42, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e7eef8;
+  font: 0.62rem/1.6 var(--mono);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+
+.dock__item:hover::after,
+.dock__item:focus-visible::after { opacity: 1; }
+
+.dock__item:focus-visible { outline: 2px solid #8fd0f2; outline-offset: 3px; }
+
+/* "app is open" dot, follows the section in view */
+.dock__item.is-active::before {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: #e7eef8;
+}
+
+
+
+@media (max-width: 900px) {
+  .dock { bottom: 0.4rem; gap: 0.2rem; padding: 0.3rem 0.4rem; max-width: calc(100vw - 0.8rem); }
+  .dock__item { width: min(40px, calc((100vw - 4.6rem) / 9)); height: min(40px, calc((100vw - 4.6rem) / 9)); }
+  .dock__item:hover, .dock__item:hover + .dock__item, .dock__item:has(+ .dock__item:hover) { transform: none; margin: 0; }
+  .dock__item::after { display: none; }
+}
+
+body { padding-bottom: 5rem; }
+.swarm-hud { bottom: 5.5rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dock__item { transition: none; }
+}
+
+/* ---------- real wallpaper + ripple canvas (wall.js) ---------- */
+
+.hero--desk > .wall {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* scrim keeps the title and notes readable on any wallpaper */
+.hero--desk.has-wall::after {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0;
+  left: 0;
+  top: 0;
+  width: auto;
+  height: auto;
+  translate: none;
+  border-radius: 0;
+  animation: none;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 12%, rgba(6, 12, 22, 0.55), transparent 55%),
+              linear-gradient(180deg, rgba(6, 12, 22, 0.25), rgba(6, 12, 22, 0.1) 60%, rgba(6, 12, 22, 0.35));
+}
+
+.hero--desk.has-wall.wall--light::after {
+  background: radial-gradient(ellipse at 50% 12%, rgba(6, 12, 22, 0.75), transparent 60%),
+              linear-gradient(180deg, rgba(6, 12, 22, 0.45), rgba(6, 12, 22, 0.35));
+}
+
+.hero--desk.has-wall::before,
+.hero--desk.has-wall .desk::before { display: none; }
+
+.hero--desk.has-wall { background: var(--wall, none) center / cover, #0a1a2e; }
+
+.hero--desk.has-wall .desk__title { text-shadow: 0 1px 12px rgba(0, 0, 0, 0.6); }
+
+/* ---------- non-WebGL wallpaper transition layers ---------- */
+
+.hero--desk > .wall-fb {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.wall-fb--new {
+  background: center / cover no-repeat;
+  opacity: 0;
+}
+
+.wall-fb--glow {
+  opacity: 0;
+  --pos: 135%;
+  --ang: 100deg;
+  background: linear-gradient(var(--ang),
+    transparent calc(var(--pos) - 22%),
+    rgba(255, 247, 235, 0.55) var(--pos),
+    transparent calc(var(--pos) + 22%));
+  mix-blend-mode: screen;
+}
+
+/* ---------- hidden during the intro, revealed when it ends ---------- */
+
+.dock {
+  transition: opacity 0.6s ease 0.1s, translate 0.6s cubic-bezier(0.2, 0.9, 0.3, 1) 0.1s, visibility 0s;
+}
+
+.osbar,
+.site-header {
+  transition: opacity 0.6s ease 0.1s;
+}
+
+/* intro-on is only set when motion is allowed, and removed on finish/skip/click or the 3s failsafe */
+.intro-on .dock {
+  opacity: 0;
+  visibility: hidden;
+  translate: -50% 1.5rem;
+  pointer-events: none;
+  transition: none;
+}
+
+.intro-on .osbar,
+.intro-on .site-header {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dock, .osbar, .site-header { transition: none; }
+}
